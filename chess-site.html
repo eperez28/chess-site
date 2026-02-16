@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkmate Intelligence | Analyze. Improve. Conquer.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-dark: #0a0a0c;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --board-light: #1e1e24;
+            --board-dark: #141418;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Space+Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains+Mono', monospace; }
+
+        /* Chessboard Background Pattern */
+        .chess-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(45deg, var(--board-dark) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--board-dark) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, var(--board-dark) 75%), 
+                linear-gradient(-45deg, transparent 75%, var(--board-dark) 75%);
+            background-size: 100px 100px;
+            background-color: var(--board-light);
+            transform: translate(-25%, -25%) rotate(15deg);
+            opacity: 0.4;
+            transition: transform 0.1s ease-out;
+            pointer-events: none;
+        }
+
+        .glass {
+            background: rgba(20, 20, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.2;
+            animation: scan 4s linear infinite;
+            box-shadow: 0 0 15px var(--accent);
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .cta-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::after {
+            left: 120%;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chess-bg" id="chessBoard"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass px-6 py-4 flex justify-between items-center border-b border-white/10">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                <i data-lucide="shield-check" class="text-white w-5 h-5"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tighter mono">CHESS<span class="text-blue-500">LAB</span>.IO</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-medium mono uppercase tracking-widest">
+            <a href="#features" class="hover:text-blue-400 transition">Analysis</a>
+            <a href="#metrics" class="hover:text-blue-400 transition">Metrics</a>
+            <a href="#" class="hover:text-blue-400 transition">Pricing</a>
+        </div>
+        <button class="bg-blue-600 hover:bg-blue-500 px-5 py-2 rounded text-sm font-bold transition cta-button mono">
+            LOG_IN
+        </button>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-20 overflow-hidden">
+        <div class="hero-gradient absolute inset-0 pointer-events-none opacity-50"></div>
+        
+        <div class="max-w-4xl text-center z-10">
+            <div class="reveal active inline-block mb-4 px-3 py-1 border border-blue-500/30 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold mono tracking-widest">
+                ENGINE-V1.4: READY FOR DEPLOYMENT
+            </div>
+            <h1 class="reveal active text-5xl md:text-8xl font-bold mb-6 tracking-tighter leading-none">
+                STOP PLAYING.<br><span class="text-blue-600">START SOLVING.</span>
+            </h1>
+            <p class="reveal active text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Connect your accounts. We analyze every move, identify your tactical blindspots, and build a personalized roadmap to 2000+ ELO.
+            </p>
+            
+            <div class="reveal active flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 transition-all transform hover:scale-105">
+                    <span>ANALYZE MY GAMES</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+                <button class="glass border border-white/10 hover:bg-white/10 px-8 py-4 rounded-lg font-bold text-lg transition-all">
+                    VIEW DEMO
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating UI Element -->
+        <div class="reveal active mt-16 glass p-2 rounded-xl border-white/5 shadow-2xl max-w-lg w-full relative overflow-hidden group">
+            <div class="scanline"></div>
+            <div class="bg-black/40 rounded-lg p-6 flex flex-col gap-4">
+                <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                    <span class="mono text-xs text-slate-500 uppercase">Live Analysis Report</span>
+                    <span class="text-green-400 text-xs mono">● ENGINE ACTIVE</span>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded bg-red-500/20 border border-red-500/40 flex items-center justify-center">
+                        <i data-lucide="alert-triangle" class="text-red-400 w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">Critical Weakness Detected</h4>
+                        <p class="text-sm text-slate-400">You lose 42% more games when playing against the London System.</p>
+                    </div>
+                </div>
+                <div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                    <div class="h-full bg-blue-500 w-3/4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE PROCESS (FEATURES) -->
+    <section id="features" class="py-32 px-6 relative bg-black/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">THE DEEP SCAN</h2>
+                <p class="text-slate-400 mono uppercase tracking-widest text-sm">How we decrypt your playstyle</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="reveal glass p-8 rounded-2xl hover:border-blue-500/50 transition-all group">
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600/20 transition">
+                        <i data-lucide="activity" class="text-blue-500 w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 mono">01. TACTICAL LEAKAGE</h3>
+                    <p class="text-slate-400 leading-relaxed">Our AI identifies recurring patterns in your blunders. It's not just "bad moves"—it's systematic errors in your calculation.</p>
+                </div>
+
+                <div class="reveal glass p-8 rounded-2xl hover:border-blue-500/50 transition-all group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-purple-600/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-purple-600/20 transition">
+                        <i data-lucide="map" class="text-purple-500 w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 mono">02. OPENING REPERTOIRE</h3>
+                    <p class="text-slate-400 leading-relaxed">Map your win rates across 500+ openings. Discover which variations you actually master and which you should archive.</p>
+                </div>
+
+                <div class="reveal glass p-8 rounded-2xl hover:border-blue-500/50 transition-all group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-green-600/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-green-600/20 transition">
+                        <i data-lucide="target" class="text-green-500 w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 mono">03. ENDGAME PRECISION</h3>
+                    <p class="text-slate-400 leading-relaxed">Master the conversion. We track your conversion rate in winning positions vs. theoretical tablebase precision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: TECHNICAL DASHBOARD PREVIEW -->
+    <section id="metrics" class="py-32 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="flex-1 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-8 tracking-tighter uppercase">Technical<br>Dominance.</h2>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="mt-1 w-6 h-6 rounded-full border border-blue-500 flex items-center justify-center flex-shrink-0">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white uppercase mono text-sm mb-1">Stockfish 16.1 Integration</h4>
+                            <p class="text-slate-400">Deep-cloud analysis utilizing 32-core processing for every game position.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="mt-1 w-6 h-6 rounded-full border border-blue-500 flex items-center justify-center flex-shrink-0">
+                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white uppercase mono text-sm mb-1">Weakness Heatmapping</h4>
+                            <p class="text-slate-400">Visualizing the squares and pieces where you hesitate most during games.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 w-full reveal">
+                <div class="relative glass rounded-3xl p-4 border-white/10 shadow-3xl">
+                    <div class="bg-[#121217] rounded-2xl overflow-hidden border border-white/5">
+                        <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <span class="mono text-xs opacity-50 uppercase tracking-widest">Performance_Metrics.log</span>
+                        </div>
+                        <div class="p-8 space-y-8">
+                            <div class="flex justify-between items-end h-40 gap-2">
+                                <div class="flex-1 bg-blue-500/20 border-t border-blue-500/40 rounded-t-lg transition-all" style="height: 40%;"></div>
+                                <div class="flex-1 bg-blue-500/30 border-t border-blue-500/60 rounded-t-lg transition-all" style="height: 65%;"></div>
+                                <div class="flex-1 bg-blue-600 border-t border-blue-400 rounded-t-lg transition-all" style="height: 90%;"></div>
+                                <div class="flex-1 bg-blue-500/40 border-t border-blue-500/60 rounded-t-lg transition-all" style="height: 55%;"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="glass p-4 rounded-xl border-white/5">
+                                    <div class="text-[10px] mono text-slate-500 uppercase">Avg CPL</div>
+                                    <div class="text-2xl font-bold text-blue-400">18.4</div>
+                                </div>
+                                <div class="glass p-4 rounded-xl border-white/5">
+                                    <div class="text-[10px] mono text-slate-500 uppercase">Consistency</div>
+                                    <div class="text-2xl font-bold text-green-400">92%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-24 px-6 relative bg-blue-600">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-4xl md:text-6xl font-bold mb-8 text-white leading-tight">UPGRADE YOUR GAMEPLAY</h2>
+            <p class="text-blue-100 text-lg mb-12 max-w-xl mx-auto">Join the next generation of grandmasters in training.</p>
+            <button class="bg-white text-blue-600 px-10 py-5 rounded-xl font-bold text-xl hover:shadow-2xl transition transform hover:-translate-y-1">
+                GET STARTED NOW
+            </button>
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 border-t border-white/5 glass text-center">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-blue-600 rounded flex items-center justify-center">
+                    <i data-lucide="shield-check" class="text-white w-3 h-3"></i>
+                </div>
+                <span class="text-lg font-bold tracking-tighter mono uppercase">ChessLab</span>
+            </div>
+            <div class="text-slate-600 text-[10px] mono uppercase">
+                © 2024 CHESSLAB.IO [SYSTEM_V1.0.4]
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const triggerBottom = window.innerHeight / 5 * 4;
+            reveals.forEach(reveal => {
+                const revealTop = reveal.getBoundingClientRect().top;
+                if(revealTop < triggerBottom) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        const board = document.getElementById('chessBoard');
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            board.style.transform = `translate(-25%, -25%) rotate(${15 + (scrollPos * 0.01)}deg) translateY(${scrollPos * 0.15}px)`;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            board.style.left = `${(x * 15) - 7.5}px`;
+            board.style.top = `${(y * 15) - 7.5}px`;
+        });
+    </script>
+</body>
+</html>
